@@ -1,0 +1,27 @@
+
+name: banner-Home
+
+services:
+
+  mqtt-broker:
+    image: eclipse-mosquitto:latest
+    container_name: mqtt-broker
+    ports:
+      - "1883:1883"
+    restart: always
+    volumes:
+      - ./config/mosquitto/:/mosquitto/config:r
+      - /etc/localtime:/etc/localtime:ro
+      - mosquitto_data:/mosquitto/data:rw
+      - mosquitto_log:/mosquitto/log:rw
+
+volumes:
+  mosquitto_data:
+    driver: local
+  mosquitto_log:
+    driver: local
+
+networks:
+  nw-services:
+    driver: brige
+
