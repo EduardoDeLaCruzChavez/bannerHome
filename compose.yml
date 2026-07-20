@@ -15,13 +15,25 @@ services:
       - mosquitto_data:/mosquitto/data:rw
       - mosquitto_log:/mosquitto/log:rw
 
+  node-red:
+    image: nodered/node-red:latest
+    container_name: node-red
+    ports:
+      - "1880:1880"
+    restart: always
+    volumes:
+      - nodered_data:/data
+      - /etc/localtime:/etc/localtime:ro
+    depends_on:
+      - mqtt-broker
+
 volumes:
   mosquitto_data:
-    driver: local
   mosquitto_log:
-    driver: local
+  nodered_data:
 
 networks:
-  nw-services:
-    driver: brige
+  default:
+    name: nw-IoT
+    driver: bridge
 
