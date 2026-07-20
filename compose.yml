@@ -27,10 +27,40 @@ services:
     depends_on:
       - mqtt-broker
 
+  postgres-db:
+    image: postgres:latest
+    container_name: postgres
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER_FILE=/run/secrets/postgres_user
+      - POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password
+    ports:
+      - ":5432"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - database:/var/lib/postgresql
+    secrets:
+      - postgres_user
+      - postgres_password
+
+  db_manager:
+    image: adminer:latest
+    container_name: adminer
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8888:8080"
+
 volumes:
   mosquitto_data:
   mosquitto_log:
   nodered_data:
+  database:
+
+secrets:
+  postgres_user:
+    file: ./config/pswd/user_db
+  postgres_password:
+    file: ./config/pswd/pswd_db
 
 networks:
   default:
