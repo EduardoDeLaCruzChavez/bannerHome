@@ -1,5 +1,5 @@
-#include "Wifi/include/WifiSta.hpp"
-#include "Wifi/include/WifiEventHandlers.hpp"
+#include "WifiSta.hpp"
+#include "WifiEventHandlers.hpp"
 
 #define WIFI_STA_RETRYS 5
 
@@ -8,17 +8,17 @@ static const char *TAG_STA = "WifiSta";
 WifiSta::WifiSta() : WifiBase() {}
 
 void WifiSta::vInitType() {
-
-  wifi_config_t tConfigSta = {
-      .sta =
-          {
-              .scan_method = WIFI_ALL_CHANNEL_SCAN,
-              .failure_retry_cnt = WIFI_STA_RETRYS,
-          },
-  };
-
   ESP_LOGI(TAG_STA, "ESP_WIFI_MODE_STA");
-  // tNetfit = esp_netif_create_default_wifi_sta();
+
+  wifi_init_config_t tInitConf = WIFI_INIT_CONFIG_DEFAULT();
+  ESP_ERROR_CHECK(esp_wifi_init(&tInitConf));
+  esp_netif_create_default_wifi_sta();
+
+  wifi_config_t tConfigSta;
+  memset(&tConfigSta, 0, sizeof(tConfigSta));
+
+  tConfigSta.sta.scan_method = WIFI_ALL_CHANNEL_SCAN;
+  tConfigSta.sta.failure_retry_cnt = WIFI_STA_RETRYS;
 
   ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
   ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &tConfigSta));
@@ -46,6 +46,8 @@ void WifiSta::vWaitBits() {
     ESP_LOGD(TAG_STA, "Unexpected event");
   }
 }
+
+void WifiSta::vStop() { esp_wifi_disconnect(); }
 
 void WifiSta::vTryReconnect() {
   if (this->s8RetryNum < WIFI_STA_RETRYS) {

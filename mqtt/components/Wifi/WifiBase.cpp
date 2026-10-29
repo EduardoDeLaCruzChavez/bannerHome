@@ -1,4 +1,4 @@
-#include "Wifi/include/WifiBase.hpp"
+#include "WifiBase.hpp"
 
 WifiBase::WifiBase() {
   this->tInstanceIP = nullptr;
@@ -7,8 +7,11 @@ WifiBase::WifiBase() {
   this->tWIFIEvent = xEventGroupCreate();
   ESP_ERROR_CHECK(esp_netif_init());
   ESP_ERROR_CHECK(esp_event_loop_create_default());
+}
 
-  this->vInitType();
+void WifiBase::vStop() {
+  esp_wifi_stop();
+  return;
 }
 
 WifiBase::~WifiBase() {
@@ -36,9 +39,7 @@ inline void WifiBase::vUnregisterHandlers() {
     esp_event_handler_instance_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID,
                                           tInstanceWifi);
     tInstanceWifi = nullptr;
-  }
-
-  if (tInstanceIP != nullptr) {
+  } else if (tInstanceIP != nullptr) {
     esp_event_handler_instance_unregister(IP_EVENT, IP_EVENT_STA_GOT_IP,
                                           tInstanceIP);
     tInstanceIP = nullptr;

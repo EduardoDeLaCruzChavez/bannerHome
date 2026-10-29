@@ -1,6 +1,6 @@
-#include "Wifi/include/WifiEventHandlers.hpp"
-#include "Wifi/include/WifiAP.hpp"
-#include "Wifi/include/WifiSta.hpp"
+#include "WifiEventHandlers.hpp"
+#include "WifiAP.hpp"
+#include "WifiSta.hpp"
 #include "esp_mac.h"
 
 static const char *TAG_STA = "Handler station";

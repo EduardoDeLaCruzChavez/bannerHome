@@ -21,14 +21,14 @@ protected:
   bool bIsEnableValue;
 
   virtual void vWaitBits() = 0;
-  virtual void vInitType() = 0;
   inline void vUnregisterHandlers();
 
 public:
   WifiBase();
   ~WifiBase();
+  virtual void vInitType() = 0;
   bool bStart();
-  virtual void vStop() = 0;
+  virtual void vStop();
   void vSetEventBit(const EventBits_t tBit);
   bool bIsEnable();
 };

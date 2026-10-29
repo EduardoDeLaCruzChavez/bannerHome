@@ -1,6 +1,6 @@
 #ifndef __WIFI_STA_HPP__
-#define __WIFI_STA_HPPP__
-#include "Wifi/include/WifiBase.hpp"
+#define __WIFI_STA_HPP__
+#include "WifiBase.hpp"
 
 #define WIFI_CONNECTED_BIT BIT0
 #define WIFI_FAIL_BIT BIT1
@@ -11,10 +11,10 @@ private:
 
 protected:
   void vWaitBits() override;
-  void vInitType() override;
 
 public:
   WifiSta();
+  void vInitType() override;
   void vStop() override;
   void vTryReconnect();
   void vGetIP(char *paIP, uint8_t u8len);
